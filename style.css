@@ -1,0 +1,389 @@
+/* =========================================================
+   Karhutla Guard - style.css (dipakai semua halaman)
+   ========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* WARNA DASAR WEBSITE */
+body {
+  background-color: #F4F5ED;
+  color: #26382D;
+}
+
+/* ---------- HERO VIDEO ---------- */
+.hero-video {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0b2a1c; /* cadangan jika video gagal dimuat */
+}
+
+.video-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0, 20, 10, 0.85), rgba(0, 20, 10, 0.25));
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.navbar {
+  z-index: 3;
+  padding: 20px 0;
+}
+
+/* ---------- PETA ---------- */
+#peta {
+  background-color: #E9EEE5;
+}
+
+#map {
+  width: 100%;
+  height: 450px;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+/* ---------- LAPORAN ---------- */
+.bagian-laporan {
+  background-color: #F4F5ED;
+  padding: 60px 0;
+}
+
+.form-laporan {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.form-laporan label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-laporan .form-control {
+  margin-bottom: 15px;
+}
+
+/* ---------- TOMBOL ---------- */
+.btn-success {
+  background-color: #3F704F;
+  border-color: #3F704F;
+}
+
+.btn-success:hover {
+  background-color: #28563A;
+  border-color: #28563A;
+}
+
+/* ---------- STATISTIK ---------- */
+.statistik-karhutla {
+  padding: 60px 0;
+  background: #E9EEE5;
+}
+
+.statistik-karhutla h2,
+.penyebab-karhutla h2,
+.dampak-karhutla h2,
+.sumber-informasi h2 {
+  color: #153B2B;
+  font-weight: 700;
+}
+
+.stat-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+  height: 100%;
+  border-bottom: 4px solid #3F704F;
+}
+
+.stat-card h3 {
+  color: #28563A;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.stat-card p {
+  color: #555;
+  margin: 0;
+}
+
+/* ---------- PENYEBAB ---------- */
+.penyebab-karhutla {
+  padding: 70px 0;
+  background: #F4F5ED;
+}
+
+.info-karhutla {
+  background: white;
+  border: 1px solid #DCE5D9;
+  padding: 25px;
+  border-radius: 10px;
+  height: 100%;
+}
+
+.ikon-karhutla {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.info-karhutla h4,
+.dampak-card h4 {
+  color: #28563A;
+  font-weight: 700;
+}
+
+.info-karhutla p,
+.dampak-card p {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* ---------- DAMPAK ---------- */
+.dampak-karhutla {
+  padding: 70px 0;
+  background: #E9EEE5;
+}
+
+.dampak-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  height: 100%;
+}
+
+/* ---------- PENCEGAHAN ---------- */
+.pencegahan-karhutla {
+  padding: 70px 0;
+  background: #153B2B;
+  color: white;
+}
+
+.pencegahan-karhutla h2 {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.pencegahan-karhutla p {
+  color: #D5E0D7;
+  line-height: 1.8;
+}
+
+.langkah-pencegahan {
+  background: #214B36;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.langkah-pencegahan h5 {
+  color: #F0B45B;
+  font-weight: 600;
+}
+
+/* ---------- SUMBER INFORMASI ---------- */
+.sumber-informasi {
+  padding: 70px 0;
+  background: #F4F5ED;
+}
+
+.sumber-card {
+  background: white;
+  border: 1px solid #DCE5D9;
+  padding: 25px;
+  border-radius: 10px;
+  height: 100%;
+}
+
+.sumber-card h4 {
+  color: #28563A;
+  font-weight: 700;
+}
+
+.sumber-card p {
+  color: #555;
+  line-height: 1.7;
+}
+
+.sumber-card a {
+  color: #3F704F;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.sumber-card a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- FOOTER ---------- */
+.footer-hutan {
+  background-color: #153B2B;
+  color: #ffffff;
+  padding: 50px 0 20px;
+}
+
+.footer-hutan h4 {
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.footer-hutan h5 {
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.footer-hutan p {
+  color: #D5E0D7;
+  line-height: 1.7;
+}
+
+.footer-hutan ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-hutan ul li {
+  margin-bottom: 10px;
+}
+
+.footer-hutan ul li a {
+  color: #D5E0D7;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.footer-hutan ul li a:hover {
+  color: #ffffff;
+  padding-left: 5px;
+}
+
+.footer-hutan hr {
+  border-color: #789184;
+  margin: 30px 0 20px;
+}
+
+/* ---------- HALAMAN TENTANG HUTAN ---------- */
+.tentang-hutan {
+  padding: 80px 0;
+  background-color: #F4F5ED;
+  color: #26382D;
+}
+
+.gambar-hutan {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.judul-kecil {
+  color: #43845a;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.tentang-hutan h1 {
+  color: #183d2b;
+  font-size: 38px;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.tentang-hutan p {
+  color: #555;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.fungsi-hutan {
+  background-color: #E9EEE5;
+  padding: 65px 0;
+}
+
+.fungsi-hutan h2 {
+  color: #183d2b;
+  font-weight: bold;
+}
+
+.kartu-hutan {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE5D9;
+  border-radius: 10px;
+  padding: 25px;
+  height: 100%;
+}
+
+.kartu-hutan h4 {
+  color: #28563A;
+  font-weight: bold;
+}
+
+.kartu-hutan p {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* ---------- ADMIN ---------- */
+.admin-wrap {
+  padding: 60px 0;
+  min-height: 80vh;
+}
+
+.admin-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- TAMPILAN HP ---------- */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .statistik-karhutla,
+  .penyebab-karhutla,
+  .dampak-karhutla,
+  .pencegahan-karhutla,
+  .sumber-informasi {
+    padding: 45px 0;
+  }
+
+  .tentang-hutan h1 {
+    font-size: 29px;
+  }
+
+  .gambar-hutan {
+    height: 260px;
+  }
+}

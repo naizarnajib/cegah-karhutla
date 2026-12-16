@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Karhutla Guard: sistem informasi pemantauan hotspot, pencegahan, dan pelaporan kebakaran hutan dan lahan di Kalimantan.">
+
+  <title>Karhutla Guard</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- CSS untuk peta -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HERO VIDEO -->
+  <section class="hero-video">
+
+    <!-- Background Video (ganti nama file: tanpa spasi) -->
+    <video autoplay muted loop playsinline class="video-bg" poster="images.jpg">
+      <source src="vidio-hutan.mp4" type="video/mp4">
+    </video>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 w-100">
+      <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+          Karhutla Guard
+        </a>
+
+        <button class="navbar-toggler" type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="index2.html">Tentang</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#peta">Peta Hotspot</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#laporan">Pelaporan</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- Hero Content -->
+    <div class="container position-relative hero-content">
+      <div class="row align-items-center min-vh-100">
+
+        <div class="col-lg-8 text-white">
+
+          <span class="badge bg-success mb-3 p-2">
+            SMART ENVIRONMENT &amp; PUBLIC SERVING
+          </span>
+
+          <h1 class="display-2 fw-bold">
+            Lindungi Hutan,
+            <span class="text-warning">Cegah Karhutla.</span>
+          </h1>
+
+          <p class="lead mt-3">
+            Sistem informasi pemantauan, pencegahan,
+            dan pelaporan kebakaran hutan dan lahan
+            untuk masa depan lingkungan yang lebih baik.
+          </p>
+
+          <div class="mt-4">
+            <a href="#laporan" class="btn btn-warning btn-lg me-2">
+              Laporkan Kebakaran
+            </a>
+
+            <a href="#peta" class="btn btn-outline-light btn-lg">
+              Lihat Peta Hotspot
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="statistik-karhutla">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2>Informasi Pelaporan</h2>
+        <p>Ringkasan data yang tampil pada website ini.</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="stat-card">
+            <h3 id="jumlahLaporan">0</h3>
+            <p id="labelLaporan">Laporan</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="stat-card">
+            <h3 id="jumlahHotspot">-</h3>
+            <p id="labelHotspot">Memuat data hotspot...</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="stat-card">
+            <h3>5 Provinsi</h3>
+            <p>Wilayah di Kalimantan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENYEBAB KARHUTLA -->
+  <section class="penyebab-karhutla">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2>Penyebab Kebakaran Hutan</h2>
+        <p>Beberapa hal yang dapat memicu terjadinya karhutla.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="info-karhutla">
+            <div class="ikon-karhutla" aria-hidden="true"></div>
+            <h4>Pembukaan Lahan</h4>
+            <p>
+              Pembukaan lahan dengan cara membakar
+              dapat memicu kebakaran yang meluas.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="info-karhutla">
+            <div class="ikon-karhutla" aria-hidden="true"></div>
+            <h4>Kondisi Kering</h4>
+            <p>
+              Vegetasi dan lahan yang kering lebih
+              mudah terbakar ketika terkena sumber api.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="info-karhutla">
+            <div class="ikon-karhutla" aria-hidden="true"></div>
+            <h4>Kelalaian Manusia</h4>
+            <p>
+              Api yang tidak diawasi dapat menyebar
+              ke area hutan dan lahan di sekitarnya.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAMPAK KARHUTLA -->
+  <section class="dampak-karhutla">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2>Dampak Kebakaran Hutan</h2>
+        <p>Karhutla dapat memberikan dampak bagi lingkungan dan masyarakat.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="dampak-card">
+            <h4>Lingkungan</h4>
+            <p>
+              Kebakaran dapat merusak kawasan hutan,
+              tanah, dan ekosistem alami.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="dampak-card">
+            <h4>Kesehatan</h4>
+            <p>
+              Asap kebakaran dapat mengganggu
+              pernapasan dan kualitas udara.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="dampak-card">
+            <h4>Kehidupan Satwa</h4>
+            <p>
+              Satwa liar dapat kehilangan tempat
+              tinggal dan sumber makanannya.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PETA HOTSPOT -->
+  <section id="peta" class="py-5">
+    <div class="container">
+
+      <div class="text-center mb-4">
+        <h2>Peta Hotspot Kalimantan</h2>
+        <p>
+          Peta ini menampilkan titik hotspot dan laporan warga
+          untuk membantu mengenali wilayah yang perlu diperhatikan.
+        </p>
+      </div>
+
+      <div id="map"></div>
+
+      <div class="mt-3">
+        <span style="color: red;">●</span>
+        <span id="keteranganHotspot">Memuat data hotspot...</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LAPORAN WARGA -->
+  <section id="laporan" class="bagian-laporan">
+    <div class="container">
+
+      <div class="text-center mb-4">
+        <h2>Laporkan Kebakaran</h2>
+        <p>
+          Jika melihat indikasi kebakaran hutan atau lahan,
+          isi formulir berikut. Dalam keadaan darurat,
+          segera hubungi BPBD atau pihak berwenang setempat.
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+          <div class="form-laporan">
+
+            <form id="formLaporan">
+
+              <label for="nama">Nama Pelapor</label>
+              <input type="text" id="nama"
+                class="form-control"
+                placeholder="Masukkan nama"
+                maxlength="100"
+                required>
+
+              <label for="kontak">Nomor HP (opsional)</label>
+              <input type="tel" id="kontak"
+                class="form-control"
+                placeholder="Masukkan nomor HP"
+                maxlength="20">
+              <div class="form-text mb-3">
+                Nomor HP tidak ditampilkan di peta.
+              </div>
+
+              <label for="kabupaten">Kabupaten/Kota</label>
+              <input type="text" id="kabupaten"
+                class="form-control"
+                placeholder="Contoh: Kabupaten Kapuas"
+                maxlength="100"
+                required>
+
+              <label for="lokasi">Lokasi Kejadian</label>
+              <input type="text" id="lokasi"
+                class="form-control"
+                placeholder="Jelaskan lokasi kejadian"
+                maxlength="200"
+                required>
+
+              <label for="latitude">Latitude</label>
+              <input type="number" step="any" id="latitude"
+                class="form-control"
+                placeholder="Contoh: -2.5"
+                required>
+
+              <label for="longitude">Longitude</label>
+              <input type="number" step="any" id="longitude"
+                class="form-control"
+                placeholder="Contoh: 113.9"
+                required>
+
+              <label for="keterangan">Keterangan</label>
+              <textarea id="keterangan"
+                class="form-control"
+                rows="4"
+                maxlength="1000"
+                placeholder="Ceritakan kondisi yang terlihat"
+                required></textarea>
+
+              <button type="button" id="tombolLokasi"
+                class="btn btn-outline-success mb-3">
+                Gunakan Lokasi Saya
+              </button>
+
+              <button type="submit"
+                class="btn btn-success w-100">
+                Kirim Laporan
+              </button>
+
+            </form>
+
+            <div id="pesanLaporan" class="mt-3" aria-live="polite"></div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENCEGAHAN -->
+  <section class="pencegahan-karhutla">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <h2>Mulai dari Kepedulian Kita</h2>
+          <p>
+            Pencegahan karhutla membutuhkan perhatian
+            bersama. Masyarakat dapat ikut membantu
+            dengan mengenali dan melaporkan indikasi
+            kebakaran sejak awal.
+          </p>
+
+          <a href="#laporan" class="btn btn-warning">
+            Buat Laporan
+          </a>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="langkah-pencegahan">
+            <h5>01. Hindari pembakaran lahan</h5>
+            <p>Jangan membuka lahan dengan cara membakar.</p>
+
+            <h5>02. Perhatikan lingkungan</h5>
+            <p>Waspadai asap atau tanda kebakaran di sekitar.</p>
+
+            <h5>03. Laporkan kejadian</h5>
+            <p>Sampaikan lokasi dan informasi kejadian kepada pihak berwenang.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMBER INFORMASI -->
+  <section class="sumber-informasi">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2>Sumber Informasi</h2>
+        <p>Referensi untuk mengetahui kondisi lingkungan dan titik panas.</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="sumber-card">
+            <h4>BMKG</h4>
+            <p>Informasi cuaca saat ini di Indonesia.</p>
+            <a href="https://www.bmkg.go.id/"
+              target="_blank" rel="noopener">
+              Kunjungi BMKG →
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="sumber-card">
+            <h4>NASA FIRMS</h4>
+            <p>Informasi deteksi titik panas berdasarkan pengamatan satelit.</p>
+            <a href="https://firms.modaps.eosdis.nasa.gov/"
+              target="_blank" rel="noopener">
+              Kunjungi NASA FIRMS →
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="sumber-card">
+            <h4>Kementerian Kehutanan</h4>
+            <p>Informasi tentang kehutanan dan lingkungan Indonesia.</p>
+            <a href="https://www.kehutanan.go.id/"
+              target="_blank" rel="noopener">
+              Kunjungi Website →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-hutan">
+    <div class="container">
+
+      <div class="row gy-4">
+
+        <div class="col-md-5">
+          <h4>Karhutla Guard</h4>
+          <p>
+            Website informasi dan pelaporan kebakaran
+            hutan dan lahan, sebagai bentuk kepedulian
+            terhadap lingkungan.
+          </p>
+        </div>
+
+        <div class="col-md-3">
+          <h5>Navigasi</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index2.html">Tentang Hutan</a></li>
+            <li><a href="index.html#peta">Peta Hotspot</a></li>
+            <li><a href="index.html#laporan">Pelaporan</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4">
+          <h5>Tujuan Website</h5>
+          <p>
+            Mengajak seluruh masyarakat Indonesia, tidak hanya
+            di Kalimantan, untuk lebih peduli terhadap kelestarian
+            hutan dan pencegahan karhutla.
+          </p>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <p class="mb-0">
+  © 2026 The Muslim Innovator. Semua Hak Dilindungi.
+  · <a href="admin.html" class="text-white-50 text-decoration-none">Admin</a>
+    </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
